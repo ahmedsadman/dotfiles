@@ -12,7 +12,10 @@ return {
       },
       completion = { documentation = { auto_show = false } },
       sources = {
-        default = { "lsp", "path", "snippets", "buffer" },
+        default = { "lsp", "path", "snippets", "buffer", "lazydev" },
+        providers = {
+          lazydev = { module = "lazydev.integrations.blink", score_offset = 100 },
+        },
       },
       fuzzy = { implementation = "prefer_rust_with_warning" },
     },
