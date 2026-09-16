@@ -1,0 +1,47 @@
+return {
+  {
+    "sindrets/diffview.nvim",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+    },
+    config = function()
+      require("diffview").setup({
+        enhanced_diff_hl = true,
+        view = {
+          default = { layout = "diff2_horizontal" },
+          merge_tool = { layout = "diff3_horizontal" },
+        },
+      })
+
+      -- resolve the upstream base ref to diff a branch/PR against.
+      -- remote priority newscred > upstream > origin matches the CMP workflow
+      -- (org remote is "newscred", not origin); branch falls back master -> main.
+      local function base_ref()
+        local remotes = vim.fn.systemlist({ "git", "remote" })
+        local remote = vim.tbl_contains(remotes, "newscred") and "newscred"
+          or vim.tbl_contains(remotes, "upstream") and "upstream"
+          or "origin"
+
+        local head = vim.fn.systemlist({ "git", "symbolic-ref", "--short", "refs/remotes/" .. remote .. "/HEAD" })[1]
+        if vim.v.shell_error == 0 and head and head ~= "" then
+          return head
+        end
+        for _, b in ipairs({ "master", "main" }) do
+          vim.fn.system({ "git", "rev-parse", "--verify", remote .. "/" .. b })
+          if vim.v.shell_error == 0 then
+            return remote .. "/" .. b
+          end
+        end
+        return remote .. "/master"
+      end
+
+      vim.keymap.set("n", "<leader>gd", "<Cmd>DiffviewOpen<CR>", { desc = "Diffview open (working changes)" })
+      vim.keymap.set("n", "<leader>gm", function()
+        vim.cmd("DiffviewOpen " .. base_ref() .. "...HEAD")
+      end, { desc = "Diffview branch vs upstream base" })
+      vim.keymap.set("n", "<leader>gc", "<Cmd>DiffviewClose<CR>", { desc = "Diffview close" })
+      vim.keymap.set("n", "<leader>gh", "<Cmd>DiffviewFileHistory %<CR>", { desc = "Diffview file history (current file)" })
+      vim.keymap.set("n", "<leader>gH", "<Cmd>DiffviewFileHistory<CR>", { desc = "Diffview repo history" })
+    end,
+  },
+}
