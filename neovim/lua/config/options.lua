@@ -12,3 +12,5 @@ vim.opt.cursorline = true
 vim.opt.signcolumn = "yes"
 
 vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, { desc = "Show diagnostic" })
+
+vim.keymap.set("i", "jj", "<Esc>", { desc = "Exit insert mode" })
