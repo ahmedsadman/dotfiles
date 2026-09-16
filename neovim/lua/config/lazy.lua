@@ -15,9 +15,6 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- mapleader/maplocalleader are set in config.options, which init.lua loads
--- before this file (must be set before lazy.nvim loads for mappings to be correct).
-
 -- Setup lazy.nvim
 require("lazy").setup({
   spec = {
