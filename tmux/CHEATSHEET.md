@@ -84,6 +84,20 @@ Splits open in the current pane's directory.
 | prefix `t` | Big clock |
 | prefix `r` | *(no custom reload bind — use `tmux source ~/.tmux.conf`)* |
 
+## Session Persistence (resurrect + continuum)
+
+Layouts auto-save every 15 min and auto-restore when the tmux server
+starts (e.g. first terminal after reboot). Manual controls:
+
+| Key | Action |
+|-----|--------|
+| prefix `C-s` | Save environment now |
+| prefix `C-r` | Restore last saved environment |
+| prefix `I` | Install / update plugins (TPM) |
+
+Neovim state restores automatically: resurrect relaunches `nvim`, and
+persistence.nvim reopens that directory's session. No manual setup.
+
 ## Status Bar Badges (right side)
 
 | Badge | Meaning |

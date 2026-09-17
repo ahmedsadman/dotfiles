@@ -21,7 +21,18 @@ ln -s ~/dotfiles/tmux/tmux.conf ~/.tmux.conf
 ```
 
 Open Neovim once to let [lazy.nvim](https://github.com/folke/lazy.nvim) install
-plugins. Reload tmux with `tmux source-file ~/.tmux.conf`.
+plugins.
+
+Install [TPM](https://github.com/tmux-plugins/tpm) (tmux plugin manager), then
+reload tmux:
+
+```sh
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+tmux source-file ~/.tmux.conf
+```
+
+Inside a tmux session press `prefix + I` (capital i) to install the tmux
+plugins (resurrect + continuum for session persistence across reboots).
 
 ## Adding a new config
 
