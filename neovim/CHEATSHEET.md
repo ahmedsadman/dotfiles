@@ -73,7 +73,8 @@ bare `nvim` (no file arg). Manual controls:
 | Key | Action |
 |-----|--------|
 | `<leader>gd` | Open diff of working changes |
-| `<leader>gm` | Diff branch vs upstream base |
+| `<leader>gm` | Diff branch vs upstream base (net diff) |
+| `<leader>gM` | Branch commits (log + per-commit diff) |
 | `<leader>gc` | Close diffview |
 | `<leader>gh` | File history (current file) |
 | `<leader>gH` | Repo history |
