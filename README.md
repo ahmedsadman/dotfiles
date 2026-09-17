@@ -17,7 +17,7 @@ git clone git@github.com:ahmedsadman/dotfiles.git ~/dotfiles
 
 # Back up anything already there, then symlink:
 ln -s ~/dotfiles/neovim ~/.config/nvim
-ln -s ~/dotfiles/tmux/tmux.conf ~/.tmux.conf
+ln -s ~/dotfiles/tmux/dot_tmux.conf ~/.tmux.conf
 ```
 
 Open Neovim once to let [lazy.nvim](https://github.com/folke/lazy.nvim) install
