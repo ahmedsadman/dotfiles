@@ -18,6 +18,10 @@ return {
             { "n", "<cr>", actions.focus_entry, { desc = "Open diff and focus it" } },
             { "n", "<leader>o", actions.focus_files, { desc = "Focus file panel" } },
           },
+          file_history_panel = {
+            { "n", "<cr>", actions.focus_entry, { desc = "Open diff and focus it" } },
+            { "n", "<leader>o", actions.focus_files, { desc = "Focus history panel" } },
+          },
           view = {
             { "n", "<leader>o", actions.focus_files, { desc = "Focus file panel" } },
           },
@@ -50,6 +54,11 @@ return {
       vim.keymap.set("n", "<leader>gm", function()
         vim.cmd("DiffviewOpen " .. base_ref() .. "...HEAD")
       end, { desc = "Diffview branch vs upstream base" })
+      -- gm shows the branch's net diff collapsed; gM lists each commit so you
+      -- can expand a commit to its files and view per-commit diffs.
+      vim.keymap.set("n", "<leader>gM", function()
+        vim.cmd("DiffviewFileHistory --range=" .. base_ref() .. "..HEAD")
+      end, { desc = "Diffview branch commits (log + per-commit diff)" })
       vim.keymap.set("n", "<leader>gc", "<Cmd>DiffviewClose<CR>", { desc = "Diffview close" })
       vim.keymap.set("n", "<leader>gh", "<Cmd>DiffviewFileHistory %<CR>", { desc = "Diffview file history (current file)" })
       vim.keymap.set("n", "<leader>gH", "<Cmd>DiffviewFileHistory<CR>", { desc = "Diffview repo history" })
