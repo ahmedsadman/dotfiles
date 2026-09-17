@@ -20,6 +20,11 @@ ln -s ~/dotfiles/neovim ~/.config/nvim
 ln -s ~/dotfiles/tmux/dot_tmux.conf ~/.tmux.conf
 ```
 
+Each config folder has a `DEPENDENCIES.md` listing the external tools it needs,
+with per-OS install commands (macOS + Debian/Ubuntu). Install them by hand, or
+point an AI coding agent at the file and let it detect the OS, check what is
+missing, and install it.
+
 Open Neovim once to let [lazy.nvim](https://github.com/folke/lazy.nvim) install
 plugins.
 
