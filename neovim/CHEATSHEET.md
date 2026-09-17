@@ -1,0 +1,115 @@
+# Neovim Cheatsheet
+
+Quick reference for this config. Leader = `Space`, localleader = `\`.
+
+Only custom keymaps and notable plugin defaults are listed. Standard Vim
+motions are omitted.
+
+Key notation: `<cr>` = Enter, `<esc>` = Escape, `<C-x>` = Ctrl+x.
+
+## General / Editing
+
+| Key | Action |
+|-----|--------|
+| `jj` | Exit insert mode (insert) |
+| `<leader>d` | Show diagnostic float (line under cursor) |
+| `<leader>z` | Toggle all folds open/closed |
+
+## File Explorer (neo-tree)
+
+| Key | Action |
+|-----|--------|
+| `<leader>e` | Toggle neo-tree |
+| `<leader>o` | Focus neo-tree |
+
+## Find / Search (telescope)
+
+| Key | Action |
+|-----|--------|
+| `<leader>ff` | Find files |
+| `<leader>fg` | Live grep (project-wide) |
+| `<leader>fb` | Open buffers |
+| `<leader>fh` | Help tags |
+| `<leader>/` | Fuzzy search in current buffer |
+
+## LSP
+
+Buffer-local; active only when a language server is attached.
+
+| Key | Action |
+|-----|--------|
+| `grd` | Go to definition (telescope) |
+| `grr` | References (telescope) |
+| `gri` | Implementations (telescope) |
+| `grt` | Type definition (telescope) |
+| `grs` | Document symbols (telescope) |
+| `grn` | Rename symbol |
+| `gra` | Code action |
+| `K` | Hover docs |
+
+## Git — Hunks & Blame (gitsigns)
+
+| Key | Action |
+|-----|--------|
+| `]c` | Next hunk (native jump in diff mode) |
+| `[c` | Previous hunk (native jump in diff mode) |
+| `<leader>gb` | Blame current line (full popup) |
+| `<leader>gB` | Toggle inline line blame |
+| `<leader>gp` | Preview hunk |
+
+## Git — Diffview
+
+| Key | Action |
+|-----|--------|
+| `<leader>gd` | Open diff of working changes |
+| `<leader>gm` | Diff branch vs upstream base |
+| `<leader>gc` | Close diffview |
+| `<leader>gh` | File history (current file) |
+| `<leader>gH` | Repo history |
+
+Inside a diffview:
+
+| Key | Action |
+|-----|--------|
+| `<cr>` | (file panel) Open diff and focus it |
+| `<leader>o` | Focus the file panel |
+| `gf` | Open the real file at this line (previous tab) |
+| `<C-w>gf` | Open the real file in a new tab |
+| `<C-w><C-f>` | Open the real file in a split |
+| `gt` / `gT` | Switch tabpages (return to diffview after `gf`) |
+| `g?` | Diffview built-in help (all keymaps) |
+
+> LSP and `<leader>/` do not work inside diff buffers. Use `gf` to jump
+> into the real file, then use LSP / search there.
+
+## Completion (blink.cmp, super-tab)
+
+| Key | Action |
+|-----|--------|
+| `<Tab>` | Accept selected / expand snippet / jump forward |
+| `<S-Tab>` | Snippet jump backward |
+| `<C-n>` / `<Down>` | Next item |
+| `<C-p>` / `<Up>` | Previous item |
+| `<C-space>` | Show completions / toggle docs |
+| `<C-e>` | Cancel completion |
+| `<C-b>` / `<C-f>` | Scroll docs up / down |
+| `<C-k>` | Toggle signature help |
+
+## Window / Pane Navigation (tmux-aware)
+
+| Key | Action |
+|-----|--------|
+| `<C-h>` | Move left (window or tmux pane) |
+| `<C-j>` | Move down |
+| `<C-k>` | Move up |
+| `<C-l>` | Move right |
+| `<C-\>` | Previous pane |
+
+## Scrolling (neoscroll, smooth)
+
+| Key | Action |
+|-----|--------|
+| `<C-u>` / `<C-d>` | Half page up / down |
+| `<C-b>` / `<C-f>` | Full page up / down |
+| `<C-y>` / `<C-e>` | Line up / down |
+| `zt` / `zz` / `zb` | Cursor line to top / center / bottom |
