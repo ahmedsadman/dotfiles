@@ -47,6 +47,17 @@ Buffer-local; active only when a language server is attached.
 | `gra` | Code action |
 | `K` | Hover docs |
 
+## Sessions (persistence.nvim)
+
+Sessions auto-save on quit and auto-restore per directory when you open a
+bare `nvim` (no file arg). Manual controls:
+
+| Key | Action |
+|-----|--------|
+| `<leader>qs` | Restore session for cwd |
+| `<leader>ql` | Restore last session |
+| `<leader>qd` | Stop saving this session |
+
 ## Git — Hunks & Blame (gitsigns)
 
 | Key | Action |
