@@ -5,11 +5,22 @@ return {
       "nvim-lua/plenary.nvim",
     },
     config = function()
+      local actions = require("diffview.actions")
+
       require("diffview").setup({
         enhanced_diff_hl = true,
         view = {
           default = { layout = "diff2_horizontal" },
           merge_tool = { layout = "diff3_horizontal" },
+        },
+        keymaps = {
+          file_panel = {
+            { "n", "<cr>", actions.focus_entry, { desc = "Open diff and focus it" } },
+            { "n", "<leader>o", actions.focus_files, { desc = "Focus file panel" } },
+          },
+          view = {
+            { "n", "<leader>o", actions.focus_files, { desc = "Focus file panel" } },
+          },
         },
       })
 
