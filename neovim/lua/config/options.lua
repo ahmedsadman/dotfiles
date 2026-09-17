@@ -8,6 +8,9 @@ vim.opt.relativenumber = true
 vim.opt.cursorline = true
 vim.opt.signcolumn = "yes"
 
+-- yank/delete/paste share the macOS system clipboard (pbcopy/pbpaste)
+vim.opt.clipboard = "unnamedplus"
+
 vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, { desc = "Show diagnostic" })
 
 vim.keymap.set("i", "jj", "<Esc>", { desc = "Exit insert mode" })
