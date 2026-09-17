@@ -4,7 +4,21 @@ return {
     lazy = false,
     opts = {},
     config = function(_, opts)
+      -- Drop "blank"/"terminal" so empty and terminal windows aren't persisted.
+      vim.o.sessionoptions = "buffers,curdir,folds,tabpages,winsize,winpos,help,globals,skiprtp"
+
       require("persistence").setup(opts)
+
+      -- Plugin views with special buffers (neo-tree, diffview) don't survive a
+      -- session restore - they come back as blank panes, and neo-tree errors
+      -- with E95. Close them before the session is written so they aren't saved.
+      vim.api.nvim_create_autocmd("User", {
+        pattern = "PersistenceSavePre",
+        callback = function()
+          pcall(vim.cmd, "DiffviewClose")
+          pcall(vim.cmd, "Neotree close")
+        end,
+      })
 
       -- Auto-restore the session for the cwd when nvim starts with no file
       -- args (bare `nvim`, which is how tmux-resurrect relaunches it).
