@@ -106,6 +106,21 @@ Inside a diffview:
 | `<C-b>` / `<C-f>` | Scroll docs up / down |
 | `<C-k>` | Toggle signature help |
 
+## Splits / Windows
+
+| Key | Action |
+|-----|--------|
+| `<C-w>s` | Split horizontally (stacked) |
+| `<C-w>v` | Split vertically (side by side) |
+| `:sp [file]` | Horizontal split, optionally open file |
+| `:vs [file]` | Vertical split, optionally open file |
+| `<C-w>q` | Close current split |
+| `<C-w>o` | Close all other splits |
+| `<C-w>=` | Equalize split sizes |
+
+Open into a split: telescope result `<C-x>` horizontal / `<C-v>` vertical;
+neo-tree `S` horizontal / `s` vertical.
+
 ## Window / Pane Navigation (tmux-aware)
 
 | Key | Action |
