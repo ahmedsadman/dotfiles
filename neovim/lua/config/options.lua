@@ -23,3 +23,14 @@ vim.keymap.set("n", "<leader>z", function()
     vim.cmd("normal! zR")
   end
 end, { desc = "Toggle all folds" })
+
+-- Re-equalize window splits when the outer nvim size changes, e.g. after
+-- closing a tmux pane so this pane widens. Neovim otherwise only scales
+-- windows proportionally on resize, leaving a side-by-side diff lopsided.
+-- diffview's file panel is winfixwidth, so it keeps its width while the two
+-- diff windows redistribute to fill the new space.
+vim.api.nvim_create_autocmd("VimResized", {
+  group = vim.api.nvim_create_augroup("resize_equalize", { clear = true }),
+  pattern = "*",
+  command = "wincmd =",
+})
