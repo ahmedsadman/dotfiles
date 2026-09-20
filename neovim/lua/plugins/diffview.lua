@@ -7,27 +7,6 @@ return {
     config = function()
       local actions = require("diffview.actions")
 
-      require("diffview").setup({
-        enhanced_diff_hl = true,
-        view = {
-          default = { layout = "diff2_horizontal" },
-          merge_tool = { layout = "diff3_horizontal" },
-        },
-        keymaps = {
-          file_panel = {
-            { "n", "<cr>", actions.focus_entry, { desc = "Open diff and focus it" } },
-            { "n", "<leader>o", actions.focus_files, { desc = "Focus file panel" } },
-          },
-          file_history_panel = {
-            { "n", "<cr>", actions.focus_entry, { desc = "Open diff and focus it" } },
-            { "n", "<leader>o", actions.focus_files, { desc = "Focus history panel" } },
-          },
-          view = {
-            { "n", "<leader>o", actions.focus_files, { desc = "Focus file panel" } },
-          },
-        },
-      })
-
       -- resolve the upstream base ref to diff a branch/PR against.
       -- remote priority newscred > upstream > origin matches the CMP workflow
       -- (org remote is "newscred", not origin); branch falls back master -> main.
@@ -49,6 +28,35 @@ return {
         end
         return remote .. "/master"
       end
+
+      -- file_history caches the git log, so it goes stale after new/amended
+      -- commits. reopen against the current HEAD to reload the commit list.
+      local function reload_branch_commits()
+        vim.cmd("DiffviewClose")
+        vim.cmd("DiffviewFileHistory --range=" .. base_ref() .. "..HEAD")
+      end
+
+      require("diffview").setup({
+        enhanced_diff_hl = true,
+        view = {
+          default = { layout = "diff2_horizontal" },
+          merge_tool = { layout = "diff3_horizontal" },
+        },
+        keymaps = {
+          file_panel = {
+            { "n", "<cr>", actions.focus_entry, { desc = "Open diff and focus it" } },
+            { "n", "<leader>o", actions.focus_files, { desc = "Focus file panel" } },
+          },
+          file_history_panel = {
+            { "n", "<cr>", actions.focus_entry, { desc = "Open diff and focus it" } },
+            { "n", "<leader>o", actions.focus_files, { desc = "Focus history panel" } },
+            { "n", "R", reload_branch_commits, { desc = "Reload branch commits from HEAD" } },
+          },
+          view = {
+            { "n", "<leader>o", actions.focus_files, { desc = "Focus file panel" } },
+          },
+        },
+      })
 
       vim.keymap.set("n", "<leader>gd", "<Cmd>DiffviewOpen<CR>", { desc = "Diffview open (working changes)" })
       vim.keymap.set("n", "<leader>gm", function()

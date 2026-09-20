@@ -6,13 +6,4 @@ return {
     -- anchor context to the line at the top of the window, like VSCode sticky scroll
     mode = "topline",
   },
-  keys = {
-    {
-      "[c",
-      function()
-        require("treesitter-context").go_to_context(vim.v.count1)
-      end,
-      desc = "Jump to context (upwards)",
-    },
-  },
 }

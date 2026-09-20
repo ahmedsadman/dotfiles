@@ -85,6 +85,7 @@ Inside a diffview:
 |-----|--------|
 | `<cr>` | (file panel) Open diff and focus it |
 | `<leader>o` | Focus the file panel |
+| `R` | Refresh: working panel rescans changes; commit panel reloads commits from HEAD |
 | `gf` | Open the real file at this line (previous tab) |
 | `<C-w>gf` | Open the real file in a new tab |
 | `<C-w><C-f>` | Open the real file in a split |
@@ -140,3 +141,12 @@ neo-tree `S` horizontal / `s` vertical.
 | `<C-b>` / `<C-f>` | Full page up / down |
 | `<C-y>` / `<C-e>` | Line up / down |
 | `zt` / `zz` / `zb` | Cursor line to top / center / bottom |
+
+## Sticky Scroll (treesitter-context)
+
+Enclosing function/class/method stays pinned to the top of the window
+while scrolling (like VSCode sticky scroll). On by default.
+
+| Command | Action |
+|---------|--------|
+| `:TSContext toggle` | Toggle sticky scroll on/off |
