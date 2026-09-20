@@ -9,6 +9,7 @@ return {
         flavour = "macchiato",
         integrations = {
           neotree = true,
+          indent_blankline = { enabled = true, colored_indent_levels = false },
         },
         custom_highlights = function(colors)
           return {

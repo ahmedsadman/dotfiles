@@ -150,3 +150,11 @@ while scrolling (like VSCode sticky scroll). On by default.
 | Command | Action |
 |---------|--------|
 | `:TSContext toggle` | Toggle sticky scroll on/off |
+
+## Indent Guides (indent-blankline)
+
+Muted vertical guides on every indent level. On by default.
+
+| Command | Action |
+|---------|--------|
+| `:IBLToggle` | Toggle indent guides on/off |
