@@ -29,6 +29,7 @@ which deps are missing and let them install manually.
 | fd              | Faster Telescope file finding                    | `command -v fd`           | `brew install fd`         | `apt install fd-find`        |
 | node + npm      | Mason runtime for the `pyright` and `ts_ls` LSPs | `command -v node && command -v npm` | `brew install node`       | `apt install nodejs npm`     |
 | go              | Mason runtime for the `gopls` LSP                 | `command -v go`           | `brew install go`         | `apt install golang-go`      |
+| Claude Code CLI | claudecode.nvim IDE integration (file/selection tracking) | `command -v claude` | `npm install -g @anthropic-ai/claude-code` | `npm install -g @anthropic-ai/claude-code` |
 
 ### Debian/Ubuntu caveats
 

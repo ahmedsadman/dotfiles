@@ -95,6 +95,25 @@ Inside a diffview:
 > LSP and `<leader>/` do not work inside diff buffers. Use `gf` to jump
 > into the real file, then use LSP / search there.
 
+## Claude Code (claudecode.nvim)
+
+On nvim start the plugin runs a WebSocket server and writes a lockfile to
+`~/.claude/ide/<port>.lock`. A `claude` running in another tmux pane connects
+to this instance and gets live awareness of the current file, cursor line, and
+visual selection — the VSCode integration, in Neovim.
+
+Connect: run `claude` in a separate tmux pane, type `/ide` inside it, and pick
+this nvim instance (its workspace path is shown to disambiguate).
+
+| Key | Action |
+|-----|--------|
+| `<leader>as` | (visual) Send selection to Claude as an @-mention |
+
+Selection/file tracking works only in **real file buffers**. Inside a diffview
+that means the **working-tree side**; the committed/HEAD side is a synthetic
+`diffview://` buffer and cannot be sent or @-mentioned. To pull committed lines
+into Claude, jump to the real file with `gf` first, then select there.
+
 ## Completion (blink.cmp, super-tab)
 
 | Key | Action |
