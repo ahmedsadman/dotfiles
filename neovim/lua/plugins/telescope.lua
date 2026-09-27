@@ -7,9 +7,28 @@ return {
       { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
     },
     config = function()
+      -- Heavy/generated dirs always skipped, even though we search hidden + gitignored files
+      local ignore_dirs = { ".git", "node_modules", ".venv", "venv", "__pycache__" }
+
+      local find_command = { "fd", "--type", "f", "--hidden", "--no-ignore" }
+      for _, dir in ipairs(ignore_dirs) do
+        vim.list_extend(find_command, { "--exclude", dir })
+      end
+
+      local vimgrep_arguments = {
+        "rg", "--color=never", "--no-heading", "--with-filename",
+        "--line-number", "--column", "--smart-case", "--hidden", "--no-ignore", "--trim",
+      }
+      for _, dir in ipairs(ignore_dirs) do
+        vim.list_extend(vimgrep_arguments, { "--glob", "!" .. dir })
+      end
+
       require("telescope").setup({
         defaults = {
-          file_ignore_patterns = { "node_modules", "%.git/" },
+          vimgrep_arguments = vimgrep_arguments,
+        },
+        pickers = {
+          find_files = { find_command = find_command },
         },
       })
       require("telescope").load_extension("fzf")
