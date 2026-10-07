@@ -15,6 +15,24 @@ Key notation: `<cr>` = Enter, `<esc>` = Escape, `<C-x>` = Ctrl+x.
 | `<leader>d` | Show diagnostic float (line under cursor) |
 | `<leader>z` | Toggle all folds open/closed |
 
+## Copy / Paste (clipboard)
+
+Vim registers are decoupled from the system clipboard (`clipboard = ""`).
+Plain `y` / `d` / `p` stay inside nvim, so deletes never clobber what you
+copied elsewhere. Use the `<leader>` variants to cross the nvim ↔ external
+boundary.
+
+| Key | Action |
+|-----|--------|
+| `y` / `d` / `p` | Yank / delete / paste within nvim only (registers) |
+| `p` | (visual) Paste over selection, keep register for repeated pastes |
+| `<leader>y` | (normal/visual) Yank to system clipboard — nvim → external |
+| `<leader>Y` | Yank line to system clipboard |
+| `<leader>p` | (normal/visual) Paste from system clipboard — external → nvim |
+| `<leader>P` | Paste before cursor from system clipboard |
+| `<C-r>+` | (insert) Insert system clipboard contents |
+| `Cmd+V` | (insert) Terminal paste of external clipboard |
+
 ## File Explorer (neo-tree)
 
 | Key | Action |
