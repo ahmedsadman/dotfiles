@@ -10,6 +10,11 @@ return {
     },
     config = function(_, opts)
       require("mason-lspconfig").setup(opts)
+      -- dartls ships with the Dart SDK, not Mason, so enable it directly.
+      -- guarded so machines without Dart don't log a config error.
+      if vim.fn.executable("dart") == 1 then
+        vim.lsp.enable("dartls")
+      end
 
       vim.api.nvim_create_autocmd("LspAttach", {
         group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
