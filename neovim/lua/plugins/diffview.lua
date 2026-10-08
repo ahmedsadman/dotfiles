@@ -38,6 +38,32 @@ return {
 
       require("diffview").setup({
         enhanced_diff_hl = true,
+        hooks = {
+          -- GitHub-style split diff: a modified line is red on the old side and
+          -- green on the new side (stronger tint on the changed chars), instead
+          -- of vim's blue DiffChange/DiffText on both sides.
+          diff_buf_win_enter = function(_, _, ctx)
+            if not ctx.layout_name:match("^diff2") then
+              return
+            end
+            if ctx.symbol == "a" then
+              vim.opt_local.winhl = table.concat({
+                "DiffAdd:DiffviewDiffAddAsDelete",
+                "DiffDelete:DiffviewDiffDeleteDim",
+                "DiffChange:DiffDelete",
+                "DiffText:DiffDeleteText",
+                "DiffTextAdd:DiffDeleteText",
+              }, ",")
+            elseif ctx.symbol == "b" then
+              vim.opt_local.winhl = table.concat({
+                "DiffDelete:DiffviewDiffDeleteDim",
+                "DiffChange:DiffAdd",
+                "DiffText:DiffAddText",
+                "DiffTextAdd:DiffAddText",
+              }, ",")
+            end
+          end,
+        },
         view = {
           default = { layout = "diff2_horizontal" },
           merge_tool = { layout = "diff3_horizontal" },
