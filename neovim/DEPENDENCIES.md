@@ -29,6 +29,7 @@ which deps are missing and let them install manually.
 | fd              | Faster Telescope file finding                    | `command -v fd`           | `brew install fd`         | `apt install fd-find`        |
 | node + npm      | Mason runtime for the `pyright` and `ts_ls` LSPs | `command -v node && command -v npm` | `brew install node`       | `apt install nodejs npm`     |
 | go              | Mason runtime for the `gopls` LSP                 | `command -v go`           | `brew install go`         | `apt install golang-go`      |
+| dart            | Provides the `dartls` LSP (not in Mason)         | `command -v dart`         | `brew tap dart-lang/dart && brew install dart` | Add Google's apt repo ([dart.dev/get-dart](https://dart.dev/get-dart)), then `apt install dart` |
 | Claude Code CLI | claudecode.nvim IDE integration (file/selection tracking) | `command -v claude` | `npm install -g @anthropic-ai/claude-code` | `npm install -g @anthropic-ai/claude-code` |
 
 ### Debian/Ubuntu caveats

@@ -9,6 +9,8 @@ return {
         "lua", "vim", "vimdoc", "bash",
         "javascript", "typescript", "tsx",
         "python", "json", "html", "css", "markdown", "markdown_inline",
+        "go", "gomod", "gosum", "gowork",
+        "dart",
       })
       vim.api.nvim_create_autocmd("FileType", {
         callback = function()
