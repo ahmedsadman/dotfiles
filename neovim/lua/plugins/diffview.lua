@@ -7,27 +7,7 @@ return {
     config = function()
       local actions = require("diffview.actions")
 
-      -- resolve the upstream base ref to diff a branch/PR against.
-      -- remote priority newscred > upstream > origin matches the CMP workflow
-      -- (org remote is "newscred", not origin); branch falls back master -> main.
-      local function base_ref()
-        local remotes = vim.fn.systemlist({ "git", "remote" })
-        local remote = vim.tbl_contains(remotes, "newscred") and "newscred"
-          or vim.tbl_contains(remotes, "upstream") and "upstream"
-          or "origin"
-
-        local head = vim.fn.systemlist({ "git", "symbolic-ref", "--short", "refs/remotes/" .. remote .. "/HEAD" })[1]
-        if vim.v.shell_error == 0 and head and head ~= "" then
-          return head
-        end
-        for _, b in ipairs({ "master", "main" }) do
-          vim.fn.system({ "git", "rev-parse", "--verify", remote .. "/" .. b })
-          if vim.v.shell_error == 0 then
-            return remote .. "/" .. b
-          end
-        end
-        return remote .. "/master"
-      end
+      local base_ref = require("config.git").base_ref
 
       -- file_history caches the git log, so it goes stale after new/amended
       -- commits. reopen against the current HEAD to reload the commit list.

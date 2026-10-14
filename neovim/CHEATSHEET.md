@@ -113,6 +113,18 @@ Inside a diffview:
 > LSP and `<leader>/` do not work inside diff buffers. Use `gf` to jump
 > into the real file, then use LSP / search there.
 
+## Git — Open on GitHub (snacks gitbrowse)
+
+Works in normal mode (cursor line) and visual mode (selected line range).
+
+| Key | Action |
+|-----|--------|
+| `<leader>go` | Permalink: pinned to the file's last commit SHA (404 if unpushed) |
+| `<leader>gO` | Link on upstream default branch (master/main); moves as branch changes |
+
+With multiple remotes (e.g. `newscred` + fork) a picker asks which one.
+Line numbers come from the buffer, so uncommitted edits can shift them.
+
 ## Claude Code (claudecode.nvim)
 
 On nvim start the plugin runs a WebSocket server and writes a lockfile to
