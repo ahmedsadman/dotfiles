@@ -51,6 +51,7 @@ Splits open in the current pane's directory.
 | prefix `0`–`9` | Jump to window by index |
 | prefix `w` | Window list (picker) |
 | prefix `<` / `>` | Shove current window left / right *(repeatable)* |
+| prefix `W` | Git worktree picker — jump to its window, or open a new `nvim \| claude` window in it |
 
 ## Sessions
 
