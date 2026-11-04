@@ -24,8 +24,11 @@ which deps are missing and let them install manually.
 | ---------- | ---------------------------- | ------------------ | ------------------ | ------------------- |
 | tmux       | The terminal multiplexer     | `command -v tmux`  | `brew install tmux` | `apt install tmux`  |
 | git        | Clones TPM and its plugins   | `command -v git`   | `brew install git` | `apt install git`   |
+| fzf        | Worktree picker (prefix `W`) | `command -v fzf`   | `brew install fzf` | `apt install fzf`   |
 
 The resurrect and continuum plugins are pure tmux — no extra external tools.
+The worktree picker (`scripts/worktree-picker.sh`) expects this repo at
+`~/dotfiles` and opens `nvim` + `claude`, so both should be on `PATH`.
 
 ## Post-install
 
