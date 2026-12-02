@@ -1,0 +1,7 @@
+tui:
+  keymap:
+    global:
+      # C-k now navigates panes (init.lua); palette moves here.
+      "<C-p>":
+        action: ":open palette<CR>"
+        desc: palette
