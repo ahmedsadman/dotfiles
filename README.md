@@ -9,6 +9,7 @@ real locations on the system.
 | --------- | ---------------- | ------------------- |
 | `neovim/` | Neovim config    | `~/.config/nvim`    |
 | `tmux/`   | tmux config      | `~/.tmux.conf`      |
+| `argus/`  | Argus TUI config | `~/.config/argus/{init.lua,config.yaml}` |
 
 ## Setup on a new machine
 
@@ -18,6 +19,9 @@ git clone git@github.com:ahmedsadman/dotfiles.git ~/dotfiles
 # Back up anything already there, then symlink:
 ln -s ~/dotfiles/neovim ~/.config/nvim
 ln -s ~/dotfiles/tmux/dot_tmux.conf ~/.tmux.conf
+mkdir -p ~/.config/argus
+ln -s ~/dotfiles/argus/init.lua ~/.config/argus/init.lua
+ln -s ~/dotfiles/argus/config.yaml ~/.config/argus/config.yaml
 ```
 
 Each config folder has a `DEPENDENCIES.md` listing the external tools it needs,
