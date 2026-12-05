@@ -32,24 +32,18 @@ local function goto_cell(backward)
   vim.api.nvim_win_set_cursor(0, pos)
 end
 
-local function runner(fn)
-  return function()
-    require("quarto.runner")[fn]()
-  end
-end
-
 return {
   {
     "GCBallesteros/jupytext.nvim",
     opts = { style = "markdown", output_extension = "md", force_ft = "markdown" },
     config = function(_, opts)
-      -- jupytext opens an existing <name>.md instead of the notebook and :w writes
-      -- it back, so a temp file left by a crash would silently replace the code.
+      -- jupytext opens an existing temp file (<name>.md) instead of the notebook and
+      -- :w writes it back, so a temp file left by a crash would silently replace the code.
       -- Defined before setup() so it runs before jupytext's own BufReadCmd.
       vim.api.nvim_create_autocmd("BufReadCmd", {
         pattern = "*.ipynb",
         callback = function(ev)
-          local md = vim.fn.fnamemodify(ev.file, ":r") .. ".md"
+          local md = require("jupytext.utils").get_jupytext_file(ev.file, opts.output_extension)
           if vim.uv.fs_stat(md) then
             vim.notify(
               ("Opened %s instead of the notebook (leftover temp file?). :w writes it into the .ipynb; delete it if stale."):format(md),
@@ -72,7 +66,14 @@ return {
   },
   {
     "quarto-dev/quarto-nvim",
-    dependencies = { "jmbuhr/otter.nvim" },
+    dependencies = {
+      {
+        "jmbuhr/otter.nvim",
+        -- a bare expression ending a cell is how notebooks display a value; only
+        -- silences pyright in otter's hidden copy of the cells, not in .py files
+        opts = { buffers = { preambles = { python = { "# pyright: reportUnusedExpression=false" } } } },
+      },
+    },
     lazy = true,
     opts = {
       lspFeatures = { languages = { "python" }, chunks = "all" },
@@ -94,7 +95,8 @@ return {
   {
     "benlubas/molten-nvim",
     version = "^1.0.0",
-    -- remote plugin: load at startup, not on the keys below
+    -- load at startup, not on the keys below, so the autocmds in config exist
+    -- before the first :MoltenInit
     lazy = false,
     build = ":UpdateRemotePlugins",
     init = function()
@@ -108,7 +110,7 @@ return {
     end,
     config = function()
       -- outputs already in the notebook show up once a kernel is started.
-      -- Skipped when it has none: import would tag every cell "Never Run".
+      -- Skipped when it has none: import tags every unrun cell "Never Run".
       vim.api.nvim_create_autocmd("User", {
         pattern = "MoltenInitPost",
         callback = function()
@@ -116,17 +118,19 @@ return {
           if not file:match("%.ipynb$") then
             return
           end
+          vim.b.molten_kernel = true
           local cells = vim.json.decode(table.concat(vim.fn.readfile(file), "\n")).cells
           if vim.iter(cells):any(function(c) return c.outputs and #c.outputs > 0 end) then
             vim.cmd("MoltenImportOutput")
           end
         end,
       })
-      -- and outputs of code run here are written into it on save
+      -- and outputs of code run here are written into it on save. The flag check
+      -- comes first so saving without a kernel doesn't start molten's python host.
       vim.api.nvim_create_autocmd("BufWritePost", {
         pattern = "*.ipynb",
         callback = function()
-          if #vim.fn.MoltenRunningKernels(true) > 0 then
+          if vim.b.molten_kernel and #vim.fn.MoltenRunningKernels(true) > 0 then
             vim.cmd("MoltenExportOutput!")
           end
         end,
@@ -134,20 +138,20 @@ return {
     end,
     keys = {
       { "<leader>ji", "<cmd>MoltenInit<cr>", desc = "Jupyter: start kernel" },
-      { "<leader>jr", runner("run_cell"), desc = "Jupyter: run cell" },
+      { "<leader>jr", "<cmd>QuartoSend<cr>", desc = "Jupyter: run cell" },
       -- an ex command (not a lua callback) so the visual marks are set when it runs
       { "<leader>jr", ":<C-u>MoltenEvaluateVisual<cr>", mode = "x", desc = "Jupyter: run selection" },
       {
         "<leader>jn",
         function()
-          require("quarto.runner").run_cell()
+          vim.cmd.QuartoSend()
           goto_cell(false)
         end,
         desc = "Jupyter: run cell, go to next",
       },
-      { "<leader>ja", runner("run_above"), desc = "Jupyter: run cell and all above" },
-      { "<leader>jA", runner("run_all"), desc = "Jupyter: run all cells" },
-      { "<leader>jl", runner("run_line"), desc = "Jupyter: run line" },
+      { "<leader>ja", "<cmd>QuartoSendAbove<cr>", desc = "Jupyter: run cell and all above" },
+      { "<leader>jA", "<cmd>QuartoSendAll<cr>", desc = "Jupyter: run all cells" },
+      { "<leader>jl", "<cmd>QuartoSendLine<cr>", desc = "Jupyter: run line" },
       { "<leader>jo", "<cmd>noautocmd MoltenEnterOutput<cr>", desc = "Jupyter: open/enter output window" },
       { "<leader>jh", "<cmd>MoltenHideOutput<cr>", desc = "Jupyter: hide output window" },
       { "<leader>jd", "<cmd>MoltenDelete<cr>", desc = "Jupyter: delete cell output" },

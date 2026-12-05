@@ -9,10 +9,6 @@ return {
       "neovim/nvim-lspconfig",
     },
     config = function(_, opts)
-      -- a bare expression at the end of a notebook cell is how you display a value
-      vim.lsp.config("pyright", {
-        settings = { python = { analysis = { diagnosticSeverityOverrides = { reportUnusedExpression = "none" } } } },
-      })
       require("mason-lspconfig").setup(opts)
       -- dartls ships with the Dart SDK, not Mason, so enable it directly.
       -- guarded so machines without Dart don't log a config error.
