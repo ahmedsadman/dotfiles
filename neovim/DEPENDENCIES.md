@@ -30,6 +30,7 @@ which deps are missing and let them install manually.
 | node + npm      | Mason runtime for the `pyright` and `ts_ls` LSPs | `command -v node && command -v npm` | `brew install node`       | `apt install nodejs npm`     |
 | go              | Mason runtime for the `gopls` LSP                 | `command -v go`           | `brew install go`         | `apt install golang-go`      |
 | dart            | Provides the `dartls` LSP (not in Mason)         | `command -v dart`         | `brew tap dart-lang/dart && brew install dart` | Add Google's apt repo ([dart.dev/get-dart](https://dart.dev/get-dart)), then `apt install dart` |
+| python3 + venv  | Venv for molten (notebook kernels) and jupytext   | `python3 -m venv --help`  | `brew install python`     | `apt install python3-venv`   |
 | Claude Code CLI | claudecode.nvim IDE integration (file/selection tracking) | `command -v claude` | `npm install -g @anthropic-ai/claude-code` | `npm install -g @anthropic-ai/claude-code` |
 
 ### Debian/Ubuntu caveats
@@ -46,6 +47,18 @@ which deps are missing and let them install manually.
    bootstraps and installs all plugins.
 2. Mason then auto-installs the LSP servers (`lua_ls`, `pyright`, `ts_ls`,
    `gopls`). Check with `:Mason` and `:checkhealth`.
+3. Create the Python venv for Jupyter notebooks (molten + jupytext), skip if
+   `~/.local/share/nvim/venv` exists:
+
+   ```sh
+   python3 -m venv ~/.local/share/nvim/venv
+   ~/.local/share/nvim/venv/bin/pip install pynvim jupyter_client ipykernel jupytext
+   ln -sf ~/.local/share/nvim/venv/bin/jupytext ~/.local/bin/jupytext
+   # molten writes kernel files here but doesn't create the dir
+   mkdir -p "$(~/.local/share/nvim/venv/bin/jupyter --runtime-dir)"
+   ```
+
+   Then run `:UpdateRemotePlugins` in nvim and restart it.
 
 ## Nerd Font (manual)
 
