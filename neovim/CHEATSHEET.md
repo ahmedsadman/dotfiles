@@ -144,6 +144,47 @@ that means the **working-tree side**; the committed/HEAD side is a synthetic
 `diffview://` buffer and cannot be sent or @-mentioned. To pull committed lines
 into Claude, jump to the real file with `gf` first, then select there.
 
+## Jupyter Notebooks (jupytext + quarto + molten)
+
+Opening a `.ipynb` shows it as rendered markdown: text cells are normal
+markdown, code cells are shaded ` ```python ` blocks. LSP keys (`grd`, `K`,
+...) and completion work inside the code blocks. `:w` writes back to the
+`.ipynb`. While the notebook is open, a temporary `<name>.md` sits next to it
+and is deleted on close. If a `<name>.md` already exists there (e.g. left
+by a crash), that file is opened instead, with a warning, and `:w` writes its
+code into the `.ipynb`. Delete it first if it's stale.
+
+To add a cell, type a new ` ```python ` ... ` ``` ` block; plain text
+between blocks becomes a markdown cell. Only python blocks run; other fences
+and code examples inside text cells are skipped.
+
+Nothing runs until you start a kernel. `python3` is nvim's own venv, which
+has no project packages. To use a project's venv, run this once inside it:
+`pip install ipykernel && python -m ipykernel install --user --name <project>`,
+then pick `<project>`.
+
+Output stays under each code block. Text only, no images. Outputs saved in
+the notebook show up when you start a kernel, and `:w` writes the outputs of
+code you ran into the `.ipynb` (molten marks this experimental; it adds about
+half a second to each save). After running a single line or a selection
+(`<leader>jl`, visual `<leader>jr`), `:w` saves no outputs until you delete
+that partial output with `<leader>jd`.
+
+| Key | Action |
+|-----|--------|
+| `<leader>ji` | Start a kernel (pick from list) |
+| `<leader>jr` | Run current cell (visual: run selection) |
+| `<leader>jn` | Run current cell and move to the next one |
+| `<leader>ja` | Run current cell and all cells above |
+| `<leader>jA` | Run all cells |
+| `<leader>jl` | Run current line |
+| `]j` / `[j` | Next / previous code cell |
+| `<leader>jo` | Open output in a window (for long output); press again to enter it |
+| `<leader>jh` | Close output window |
+| `<leader>jd` | Delete output of the cell under the cursor |
+| `<leader>jx` | Interrupt the kernel |
+| `<leader>jk` | Restart the kernel and clear all outputs |
+
 ## Completion (blink.cmp, super-tab)
 
 | Key | Action |
