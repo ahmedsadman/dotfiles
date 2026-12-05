@@ -149,10 +149,9 @@ into Claude, jump to the real file with `gf` first, then select there.
 Opening a `.ipynb` shows it as rendered markdown: text cells are normal
 markdown, code cells are shaded ` ```python ` blocks. LSP keys (`grd`, `K`,
 ...) and completion work inside the code blocks. `:w` writes back to the
-`.ipynb`. While the notebook is open, a temporary `<name>.md` sits next to it
-and is deleted on close. If a `<name>.md` already exists there (e.g. left
-by a crash), that file is opened instead, with a warning, and `:w` writes its
-code into the `.ipynb`. Delete it first if it's stale.
+`.ipynb` through a temporary `<name>.md` next to it, deleted on close. If a
+`<name>.md` already exists (e.g. left by a crash), it opens instead, with a
+warning; delete it if stale.
 
 To add a cell, type a new ` ```python ` ... ` ``` ` block; plain text
 between blocks becomes a markdown cell. Only python blocks run; other fences
@@ -165,10 +164,10 @@ then pick `<project>`.
 
 Output stays under each code block. Text only, no images. Outputs saved in
 the notebook show up when you start a kernel, and `:w` writes the outputs of
-code you ran into the `.ipynb` (molten marks this experimental; it adds about
-half a second to each save). After running a single line or a selection
-(`<leader>jl`, visual `<leader>jr`), `:w` saves no outputs until you delete
-that partial output with `<leader>jd`.
+code you ran into the `.ipynb` (adds about half a second to each save).
+After running a single line or a selection (`<leader>jl`, visual
+`<leader>jr`), `:w` saves no outputs until you delete that partial output
+with `<leader>jd`.
 
 | Key | Action |
 |-----|--------|
