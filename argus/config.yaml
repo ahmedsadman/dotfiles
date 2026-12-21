@@ -1,7 +1,11 @@
+push:
+  mobile:
+    delay: 120s
 tui:
   keymap:
     global:
-      # C-k now navigates panes (init.lua); palette moves here.
+      # C-k navigates panes (init.lua), so the palette also lives here.
       "<C-p>":
         action: ":open palette<CR>"
         desc: palette
+      "<Leader>p": ":open palette<CR>"
