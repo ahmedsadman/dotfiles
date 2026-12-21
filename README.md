@@ -9,7 +9,7 @@ real locations on the system.
 | --------- | ---------------- | ------------------- |
 | `neovim/` | Neovim config    | `~/.config/nvim`    |
 | `tmux/`   | tmux config      | `~/.tmux.conf`      |
-| `argus/`  | Argus TUI config | `~/.config/argus/{init.lua,config.yaml}` |
+| `argus/`  | Argus config     | `init.lua`, `config.yaml`, `themes/` in `argus config dir` |
 
 ## Setup on a new machine
 
@@ -19,9 +19,10 @@ git clone git@github.com:ahmedsadman/dotfiles.git ~/dotfiles
 # Back up anything already there, then symlink:
 ln -s ~/dotfiles/neovim ~/.config/nvim
 ln -s ~/dotfiles/tmux/dot_tmux.conf ~/.tmux.conf
-mkdir -p ~/.config/argus
-ln -s ~/dotfiles/argus/init.lua ~/.config/argus/init.lua
-ln -s ~/dotfiles/argus/config.yaml ~/.config/argus/config.yaml
+
+# Argus: link items individually; the config dir also holds tokens and the DB.
+ARGUS_DIR="$(argus config dir)"
+for f in init.lua config.yaml themes; do ln -s ~/dotfiles/argus/$f "$ARGUS_DIR/$f"; done
 ```
 
 Each config folder has a `DEPENDENCIES.md` listing the external tools it needs,
