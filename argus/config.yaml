@@ -9,3 +9,6 @@ tui:
         action: ":open palette<CR>"
         desc: palette
       "<Leader>p": ":open palette<CR>"
+      "<Leader>h":
+        action: ":open home<CR>"
+        desc: home
